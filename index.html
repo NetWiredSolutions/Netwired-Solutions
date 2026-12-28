@@ -15,9 +15,9 @@
   <meta property="og:image:alt" content="Rack-mounted network switches and patch cables">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/main.css?v=tickets1">
+  <link rel="stylesheet" href="assets/main.css?v=survey2">
   <script src="assets/main.js?v=tickets1" defer></script>
-  <script src="assets/tickets.js?v=1" defer></script>
+  <script src="assets/tickets.js?v=survey2" defer></script>
   <script src="assets/optics.js?v=office1" defer></script>
   <script type="application/ld+json">
   {
@@ -467,7 +467,7 @@
         <div><svg class="icon" aria-hidden="true"><use href="#i-support"/></svg><span id="ticket-type">Service request</span></div>
         <button type="button" class="ticket-close" aria-label="Close ticket"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
       </div>
-      <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="ticket-content">
         <div class="ticket-phase">
           <span id="step-label"></span>
@@ -479,8 +479,20 @@
           <div class="topic-options"></div>
           <button class="change-service" type="button"><svg class="icon back" aria-hidden="true"><use href="#i-right"/></svg> All services</button>
         </div>
+        <div id="scope-step" hidden>
+          <div class="scope-banner">
+            <svg id="scope-art" viewBox="0 0 120 88" aria-hidden="true"><use href="#art-guide"/></svg>
+            <div><strong id="scope-topic"></strong><span id="scope-count" role="status"></span></div>
+            <div class="scope-track" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div id="scope-options"></div>
+          <div class="ticket-actions">
+            <button id="scope-back" type="button" class="edit-scope"><svg class="icon back" aria-hidden="true"><use href="#i-right"/></svg>Back</button>
+            <button type="button" class="button primary" id="scope-next"><span>Skip for now</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
         <form id="ticket-fields" method="dialog" hidden>
-          <div class="reason"><span></span><button class="step-back" type="button">Change</button></div>
+          <div class="reason"><span id="scope-summary"></span><button id="edit-scope" class="step-back" type="button">Change</button></div>
           <fieldset class="timing">
             <legend>When do you need help?</legend>
             <div>

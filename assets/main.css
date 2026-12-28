@@ -600,3 +600,46 @@ html:not(.ticket-ready) .service-copy {margin-top:12px; font-size:15px}
   html {scroll-behavior: auto}
   *,*::before,*::after {transition: none !important; animation: none !important}
 }
+
+/* Optional survey */
+.scope-banner {display:flex;align-items:center;gap:12px;background:radial-gradient(#3970af27 1px,transparent 1px) 0 0/9px 9px,linear-gradient(112deg,#deefff,#f4f9ff);border-radius:12px;padding:9px 14px 9px 8px;color:#0e3769}
+#scope-art {flex:none;width:76px;filter:drop-shadow(0 4px 3px #17386420)}
+.scope-banner strong {display:block;font-size:15px;line-height:1.25}
+#scope-count {display:block;font-size:13px;color:#355f8e;margin-top:3px}
+.scope-track {display:flex;align-items:center;margin-left:auto;gap:4px}
+.scope-track i {display:block;width:7px;height:12px;border-radius:2px;background:#c1d6ed;transition:background .18s,transform .18s}
+#scope-step:has(fieldset:nth-child(1) [aria-pressed=true]) i:first-child,
+#scope-step:has(fieldset:nth-child(2) [aria-pressed=true]) i:nth-child(2),
+#scope-step:has(fieldset:nth-child(3) [aria-pressed=true]) i:last-child {background:#1268ed;transform:scaleY(1.6)}
+#scope-options fieldset {margin:18px 0 0;padding:0;border:0;min-width:0}
+#scope-options legend {font-weight:700;font-size:15px;padding:0 0 8px;line-height:1.35}
+#scope-options small {display:inline-block;font-size:12px;font-weight:500;color:#506686;margin-left:8px}
+#scope-options fieldset div {display:flex;flex-wrap:wrap;gap:6px}
+#scope-options button {border:1px solid #cbd9eb;min-height:44px;border-radius:10px;padding:7px 9px;flex:1 0 auto;color:#18395f;font-size:14px;font-weight:600;transition:background .18s,color .18s,border-color .18s}
+@media(hover:hover){#scope-options button:hover {background:#eef6ff;border-color:#68a2f4}}
+#scope-options button[aria-pressed=true] {background:#114fbb;border-color:#114fbb;color:white;box-shadow:inset 0 -3px 0 #08317d44}
+#scope-options button[aria-pressed=true]::before {content:'✓';display:inline-block;margin-right:4px}
+#scope-options button[aria-pressed=false]::before {content:'✓';visibility:hidden;display:inline-block;margin-right:4px}
+#scope-back {display:flex;align-items:center;gap:7px;min-height:44px;color:#225cae;font-weight:700}
+#scope-next {min-width:160px}
+@media(prefers-reduced-motion:no-preference){
+  #scope-options button[aria-pressed=true]::before {animation:tick .25s ease-out}
+  #scope-art {animation:scope-in .38s ease-out}
+  #scope-options fieldset {animation:ticket-in .24s backwards}
+  #scope-options fieldset:nth-child(2) {animation-delay:.05s}
+  #scope-options fieldset:nth-child(3) {animation-delay:.1s}
+  @keyframes tick {from{transform:scale(.3) rotate(-30deg)}65%{transform:scale(1.3)}}
+  @keyframes scope-in {from{transform:translateX(-10px) rotate(-9deg);opacity:0}}
+}
+@media(max-width:520px) {
+  .scope-banner {gap:8px;padding:8px}
+  #scope-art {width:60px}
+  .scope-banner strong,#scope-options legend {font-size:14px}
+  #scope-options fieldset {margin-top:14px}
+  #scope-options button {font-size:13px;padding-inline:6px}
+  #scope-options fieldset div {gap:5px}
+}
+@media(max-width:520px) {
+  #scope-options fieldset div:has(button:nth-child(4)):not(:has(button:nth-child(5))) button {flex:1 0 calc(25% - 5px);min-width:max-content}
+  #scope-options fieldset:has(small) div:has(button:nth-child(4)):not(:has(button:nth-child(5))) button {flex-basis:calc(50% - 5px)}
+}

@@ -10,7 +10,7 @@
   const send = q('#send-ticket');
   const status = q('.ticket-status');
   const options = q('.topic-options');
-  const pages = [q('#topic-step'), form, q('#review-step')];
+  const pages = [q('#topic-step'), q('#scope-step'), form, q('#review-step')];
   const services = {
     network: ['Install cabling or a rack', 'Configure switches or a router', 'Fix a wired connection'],
     wifi: ['Fix slow Wi-Fi or dead zones', 'Get disconnected devices online', 'Install or expand Wi-Fi', 'Set up guest Wi-Fi'],
@@ -50,8 +50,8 @@
     pages.forEach((page, i) => { page.hidden = i !== step; });
     box.querySelectorAll('.meter i').forEach((bar, i) => bar.classList.toggle('filled', i <= step));
     const isQuote = source === 'quote';
-    q('#step-label').textContent = isQuote ? 'Quote request' : 'Step ' + (step + 1) + ' of 3';
-    q('#reference').textContent = step === 2 ? ticket.id : '';
+    q('#step-label').textContent = isQuote ? 'Quote request' : 'Step ' + (step + 1) + ' of 4';
+    q('#reference').textContent = step === 3 ? ticket.id : '';
     q('#ticket-type').textContent = isQuote ? 'Project quote' :
       (step === 0 && origin === 'guide' ? 'Help me choose' : serviceName(kind));
     q('#ticket-title').textContent = title;
@@ -59,6 +59,111 @@
     box.scrollTop = 0;
     q('#ticket-title').focus({preventScroll:true});
   }
+
+  // Each route has three optional prompts. The last flag enables multiple selections.
+  const place = ['Site','What kind of space is it?','Office|Store|Warehouse|Home|Other'];
+  const people = ['Users','How many people are involved?','1|2–5|6–20|21+'];
+  const impact = ['Impact','Who’s affected?','One person|A few people|Everyone'];
+  const since = ['Started','When did it start?','Today|This week|Longer ago|Always'];
+  const frequency = ['Pattern','How often does it happen?','Once|On and off|Constantly'];
+  const setup = ['Setup','What do you have now?','Starting fresh|Some gear|Full system'];
+  const cameras = ['Cameras','How many cameras?','1|2–4|5–8|9+'];
+  const areas = ['Areas','Where do you need coverage?','Entrances|Indoors|Parking|Perimeter',true];
+  const wifiArea = ['Coverage','How much space needs Wi-Fi?','One room|One floor|Multiple floors|Several buildings'];
+  const devices = ['Devices','Which devices are involved?','Computer|Phone|Printer|Other',true];
+  const sites = ['Sites','How many locations?','1|2–3|4+'];
+  const job = ['Goal','What’s the main goal?','New setup|Upgrade|Fix an issue|Advice'];
+  const common = [job,place,people];
+  const paths = {
+    network: [
+      [place,['Ports','Roughly how many wired connections?','1–4|5–12|13–24|25+'],['Work','What do you need installed?','Cable runs|Wall jacks|Patch panel|Rack',true]],
+      [place,['Gear','What needs configuring?','Router|Switch|Both'],setup],
+      [impact,['Link','What’s offline?','One port|Several ports|Whole site'],since]
+    ],
+    wifi: [
+      [place,['Signal','Where is the signal weak?','One area|Several areas|Everywhere'],frequency],
+      [devices,impact,since], [place,wifiArea,people],
+      [place,['Visitors','How many guests at once?','1–10|11–50|51+'],['Access','How should guests connect?','Password|Welcome page|Open access']]
+    ],
+    camera: [
+      [areas,cameras,['Wiring','Is there cable at the camera locations?','No|Some|All locations']],
+      [['Offline','How many are offline?','One|Several|All'],['Connection','How are they connected?','Wi-Fi|Wired|Cellular|Mixed'],since],
+      [['Issue','What’s going wrong?','Missing clips|Playback error|Poor quality',true],['Storage','Where is footage stored?','Recorder|Cloud|SD card'],since]
+    ],
+    shield: [
+      [sites,people,['Focus','What should we review?','Network|Accounts|Devices|Backups',true]],
+      [['Protection','What do you need?','Firewall|Sign-in security|Both'],people,sites],
+      [['Activity','What did you notice?','Odd email|Login alert|Pop-up|Locked out',true],impact,since]
+    ],
+    support: [
+      [['System','Which system do you use?','Windows|Mac|Other',true],impact,since],
+      [['Problem','What’s happening?','Offline|Print quality|Jam|Can’t scan',true],['Link','How is it connected?','Wi-Fi|Wired|USB'],impact],
+      [place,people,devices], [sites,people,['Support','How would you like help?','Remote|On site|Both']]
+    ],
+    accounts: [
+      [['Mailbox','Which mailbox?','Personal|Shared|Both'],['Problem','What’s affected?','Sending|Receiving|Access',true],since],
+      [['Action','What needs to change?','Add users|Remove users|Both'],people,['Access','What needs updating?','Mail|Files|Apps',true]],
+      [['Problem','Where are you stuck?','Password|Verification|Permissions'],impact,since]
+    ],
+    cloud: [
+      [['Location','Where are you connecting from?','Home|Office|Travel'],impact,since],
+      [['Needs','What do you need?','Server|Remote access|Both'],people,sites],
+      [['Issue','What needs attention?','Backups|Restore files|File sharing',true],['Storage','Where are the files?','Cloud|Server|Device'],since]
+    ],
+    guide: [
+      [impact,['Link','Which connections are affected?','Wi-Fi|Wired|Both'],since],
+      [place,wifiArea,people], [areas,cameras,setup], [devices,impact,since], common
+    ]
+  };
+  const scope = q('#scope-step');
+  const answers = new Map();
+  function updateScope() {
+    const count = answers.size;
+    q('#scope-count').textContent = count ? count + ' of 3 answered' : 'All optional';
+    q('#scope-next span').textContent = count ? 'Continue' : 'Skip for now';
+    q('#scope-summary').textContent = [topic,...answers.values()].join(' · ');
+  }
+  function buildScope(index) {
+    const groups = q('#scope-options');
+    groups.replaceChildren();
+    q('#scope-art use').setAttribute('href','#art-' + kind);
+    q('#scope-topic').textContent = topic;
+    const questions = paths[origin][index] || common;
+    questions.forEach(([key,prompt,choices,multi],i) => {
+      const group = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = prompt;
+      if (multi) {
+        const hint = document.createElement('small');
+        hint.textContent = 'Pick any';
+        legend.append(hint);
+      }
+      const row = document.createElement('div');
+      const selected = () => Array.from(row.querySelectorAll('[aria-pressed=true]'), el=>el.textContent);
+      for (const value of choices.split('|')) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = value;
+        button.setAttribute('aria-pressed', String((answers.get(key)||'').split(', ').includes(value)));
+        button.addEventListener('click', () => {
+          const on = button.getAttribute('aria-pressed') === 'true';
+          if (!multi) for (const el of row.children) el.setAttribute('aria-pressed','false');
+          button.setAttribute('aria-pressed', String(!on));
+          const entry = selected().join(', ');
+          if (entry) answers.set(key,entry);
+          else answers.delete(key);
+          updateScope();
+        });
+        row.append(button);
+      }
+      group.append(legend,row);
+      groups.append(group);
+    });
+    updateScope();
+  }
+  q('#scope-back').onclick = () => selectService(origin);
+  q('#scope-next').onclick = () => show(2,'How can we reach you?');
+  q('#edit-scope').onclick = () => show(1,'A few quick questions');
 
   function selectService(key) {
     if (busy) return;
@@ -68,7 +173,7 @@
     options.replaceChildren();
     const choices = key === 'guide' ? guide.slice() : services[key].map(item => [item,key]);
     choices.push(['Something else', key]);
-    choices.forEach(([label, category]) => {
+    choices.forEach(([label, category], index) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = label;
@@ -77,16 +182,17 @@
       btn.addEventListener('click', () => {
         if (draftCategory !== category || topic !== label) {
           form.elements.message.value = '';
+          answers.clear();
           reference = newID();
         }
         draftCategory = kind = category;
         topic = label;
-        q('.reason span').textContent = topic;
+        buildScope(index);
         form.elements.message.placeholder = prompts[kind];
         form.elements.message.required = topic === 'Something else';
         form.elements.message.setCustomValidity('');
         q('#detail-hint').textContent = form.elements.message.required ? 'Required' : 'Optional';
-        show(1,'A few details');
+        show(1,'A few quick questions');
       });
       options.append(btn);
     });
@@ -102,7 +208,7 @@
     });
   });
   q('.change-service').addEventListener('click', () => box.close());
-  q('#ticket-fields .step-back').addEventListener('click', () => selectService(origin));
+
   q('.ticket-close').addEventListener('click', () => box.close());
   box.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
   box.addEventListener('click', event => {
@@ -114,6 +220,7 @@
     if (sent && source === 'survey') {
       form.reset();
       q('.urgency').hidden = true;
+      answers.clear();
       reference = topic = '';
     }
     sent = false;
@@ -133,7 +240,7 @@
     const id = isQuote ? quoteRef : reference;
     const subject = '[' + id + '] ' + priority + ' · ' + data.service + (isQuote ? '' : ' — ' + data.request);
     const rows = [
-      ['Reference', id], ['Service', data.service], ['Request',data.request], ['Timing',data.timing],
+      ['Reference', id], ['Service', data.service], ['Request',data.request], ...(isQuote ? [] : answers), ['Timing',data.timing],
       ['Name', data.name], ['Email', data.email], ['Phone', data.phone], ['City',data.city], ['Details',data.details]
     ].filter(([,value]) => value);
     const body = rows.map(([key,value]) => key + ': ' + value).join('\r\n');
@@ -143,7 +250,7 @@
       Reference:id, Priority:priority, Service:data.service, Request:data.request
     });
     for (const [key,value] of rows) {
-      if (['Timing','Phone','City','Details'].includes(key)) payload.append(key,value);
+      if (!['Reference','Service','Request','Name','Email'].includes(key)) payload.append(key,value);
     }
     return {id, subject, body, payload, rows, priority};
   }
@@ -169,7 +276,7 @@
     status.hidden = true;
     q('.delivery').hidden = q('.edit-ticket').hidden = q('#email-ticket').hidden = false;
     q('#send-ticket span').textContent = source === 'quote' ? 'Send request' : 'Send ticket';
-    show(2, source === 'quote' ? 'Review your request' : 'Review your ticket');
+    show(3, source === 'quote' ? 'Review your request' : 'Review your ticket');
   }
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -195,7 +302,7 @@
   });
   q('.edit-ticket').addEventListener('click', () => {
     if (source === 'quote') box.close();
-    else show(1,'A few details');
+    else show(2,'How can we reach you?');
   });
 
   q('#copy-ticket').addEventListener('click', async () => {
