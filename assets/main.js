@@ -53,16 +53,19 @@
     button.addEventListener('click', () => {
       const img = button.querySelector('img');
       const large = dialog.querySelector('img');
+      dialog.dataset.service = button.dataset.service;
+      const credit = button.closest('article').querySelector('.credit');
+      dialog.querySelector('.credit').replaceWith(credit.cloneNode(true));
       large.src = img.src;
       large.alt = img.alt;
       find('#detail-title').textContent = button.querySelector('strong').textContent;
       dialog.querySelector('p').textContent = button.nextElementSibling.textContent;
-      dialog.querySelector('a').dataset.service = button.dataset.service;
+      dialog.querySelector('.text-link').dataset.service = button.dataset.service;
       dialog.showModal();
     });
   });
   dialog.addEventListener('click', event => {
-    if (event.target === dialog || event.target.closest('a,button')) dialog.close();
+    if (event.target === dialog || event.target.closest('.text-link,button')) dialog.close();
   });
 
   const form = find('#quote');
