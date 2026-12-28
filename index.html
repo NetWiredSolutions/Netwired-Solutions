@@ -15,9 +15,9 @@
   <meta property="og:image:alt" content="Rack-mounted network switches and patch cables">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/main.css">
-  <script src="assets/main.js" defer></script>
-  <script src="assets/optics.js" defer></script>
+  <link rel="stylesheet" href="assets/main.css?v=office1">
+  <script src="assets/main.js?v=office1" defer></script>
+  <script src="assets/optics.js?v=office1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,6 +47,7 @@
     <symbol id="i-support" viewBox="0 0 24 24"><path d="M2.5 14v-2.8a9.5 9.5 0 0 1 19 0V16c0 3.6-1.5 5.5-5.5 5.5h-3"/><rect x="2.5" y="11.2" width="4.6" height="7.2" rx="1.5"/><rect x="16.9" y="11.2" width="4.6" height="7.2" rx="1.5"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18.5a4.7 4.7 0 0 1-.7-9.3 6.9 6.9 0 0 1 13.5 1.3A4.1 4.1 0 0 1 18 18.6Z"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="8.5" width="12" height="13" rx="2"/><path d="M5 16H3V2.5h12V5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
@@ -79,47 +80,111 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <div class="journey">
-      <div class="frame">
-        <section class="hero" aria-label="Featured services" aria-roledescription="carousel">
-          <div class="visual" aria-hidden="true">
-            <img src="assets/rack1.webp" width="2000" height="1125" alt="" fetchpriority="high">
-            <img src="assets/cctv1.webp" width="1024" height="576" alt="" fetchpriority="low">
-            <img src="assets/site1.webp" width="736" height="489" alt="" fetchpriority="low">
-          </div>
-          <div class="shell stage">
-            <div class="pitch">
-              <div class="eyebrow location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Tampa Bay, Florida</div>
-              <div aria-live="polite" aria-atomic="true">
-                <h1>Networking<br><span>&amp; IT support.</span></h1>
-                <p class="lede">We install Wi-Fi and security cameras, configure switches, and support businesses across Tampa Bay.</p>
-              </div>
-              <div class="actions">
-                <a class="button primary" href="#contact" id="start">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
-                <a class="button outline" href="#services">Explore services <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
-              </div>
+    <section class="hero" aria-label="Explore an example office network">
+      <div class="shell stage">
+        <div class="pitch">
+          <div class="overview">
+            <div class="eyebrow location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Tampa Bay, Florida</div>
+            <h1>Networking<br><span>&amp; IT support.</span></h1>
+            <p class="lede">We install business Wi-Fi, network switches, and security cameras across Tampa Bay. When you need IT support, we’re here on site or remotely.</p>
+            <div class="actions">
+              <a class="button primary" href="#contact"><span class="quote-label">Get a quote</span> <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
+              <a class="button outline" href="#services">All services <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
             </div>
-            <div class="controls">
-              <button type="button" class="round" id="previous" aria-label="Previous featured service"><svg class="icon back" aria-hidden="true"><use href="#i-right"/></svg></button>
-              <button type="button" class="round" id="next" aria-label="Next featured service"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-              <div class="counter" aria-hidden="true"><span>01</span><div class="progress"></div>03</div>
+          </div>
+          <div class="inspector" id="inspector" hidden>
+            <button type="button" class="return"><svg class="icon back" aria-hidden="true"><use href="#i-right"/></svg>Overview</button>
+            <div aria-live="polite" aria-atomic="true">
+              <h2></h2>
+              <p class="lede"></p>
             </div>
-            <a class="figure-link" href="#services"><span>Scroll to explore</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <div class="experiment">
+              <div class="angle">
+                <label for="aim">Camera direction <output for="aim"></output></label>
+                <input type="range" id="aim" min="-35" max="35" step="1" value="0">
+              </div>
+              <div class="modes" role="group"></div>
+            </div>
+            <div class="actions">
+              <button class="button primary add" type="button" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add to quote</span>
+              </button>
+              <a class="button outline review" href="#contact"><span class="quote-label">Get a quote</span><svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
+            </div>
           </div>
-        </section>
-        <nav class="quick" aria-label="Find a service">
-          <div class="shell">
-            <a href="#network"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>Networking</a>
-            <a href="#wifi"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Business Wi-Fi</a>
-            <a href="#camera"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Security cameras</a>
-            <a href="#shield"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Cybersecurity</a>
-            <a href="#support"><svg class="icon" aria-hidden="true"><use href="#i-support"/></svg>IT support</a>
-            <a class="extra" href="#cloud"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Servers &amp; VPN</a>
+        </div>
+        <div class="explorer" role="group" aria-label="Interactive office diagram">
+          <div class="office">
+            <img src="assets/office.webp" width="1580" height="1264" fetchpriority="high" alt="Example office with a conference room, desks, a wall camera, a Wi-Fi access point and network racks">
+            <svg class="drawing" aria-hidden="true" viewBox="0 0 1000 800">
+              <defs>
+                <linearGradient id="sight" x1="0" y1="0" x2="0.5" y2="1">
+                  <stop stop-color="#57f4ff" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#1675ff" stop-opacity=".35"/>
+                </linearGradient>
+                <radialGradient id="signal">
+                  <stop stop-color="#08a2ff" stop-opacity=".68"/>
+                  <stop offset="1" stop-color="#096dfa" stop-opacity=".13"/>
+                </radialGradient>
+                <path id="line-camera" d="M724 369 L714 365 V229 L378 87 L72 339 L82 355"/>
+                <path id="line-wifi" d="M724 369 L714 365 V237 L702 232"/>
+                <path id="line-desk" d="M724 369 V466 L580 583 L497 548 V474 M580 583 L620 600 V527"/>
+                <path id="line-remote" d="M724 369 L812 406 L920 319 V128"/>
+              </defs>
+              <g class="es-wifi">
+                <ellipse rx="318" ry="181" fill="url(#signal)" stroke="#1685ff" stroke-width="3"/>
+                <ellipse rx="235" ry="133"/><ellipse rx="148" ry="84"/><ellipse rx="70" ry="40"/>
+                <circle r="15" fill="#076eff" stroke="white" stroke-width="5"/>
+              </g>
+              <g class="es-camera">
+                <path id="cone" fill="url(#sight)" stroke="#56ddff" stroke-width="3"/>
+                <path id="axis" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 9"/>
+              </g>
+              <g class="es-support">
+                <path d="M469 439 L527 464 V497 L469 472Z M591 489 L648 513 V547 L591 523Z" fill="#0075ff99" stroke="#7deaff" stroke-width="4"/>
+              </g>
+              <g class="scroll-lines"></g>
+              <g class="traces">
+                <g class="wire line-camera"><use href="#line-camera"/><use href="#line-camera"/></g>
+                <g class="wire line-wifi"><use href="#line-wifi"/><use href="#line-wifi"/></g>
+                <g class="wire line-desk"><use href="#line-desk"/><use href="#line-desk"/></g>
+                <g class="wire line-remote"><use href="#line-remote"/><use href="#line-remote"/></g>
+              </g>
+              <g class="remote-icon" transform="translate(877 64) scale(3.6)">
+                <use href="#i-cloud" width="24" height="24" fill="#0755ce" stroke="#ffffff" stroke-width="1.2"/>
+              </g>
+              <g class="leaders">
+                <path d="M82 293 V215 L120 177 V139"/>
+                <path d="M702 182 V159 L757 104 V80"/>
+                <path d="M758 393 L850 432 V547"/>
+                <path d="M497 518 V557 L385 648 H283"/>
+              </g>
+            </svg>
+            <div class="hotspots">
+              <div style="--x:12%;--y:17.375%;--dx:8.2%;--dy:36.625%"><button type="button" data-device="camera" aria-controls="inspector" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Cameras</button><span class="dot" aria-hidden="true"></span></div>
+              <div style="--x:75.7%;--y:10%;--dx:70.2%;--dy:22.75%"><button type="button" data-device="wifi" aria-controls="inspector" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</button><span class="dot" aria-hidden="true"></span></div>
+              <div style="--x:85%;--y:68.375%;--dx:75.8%;--dy:49.125%"><button type="button" data-device="network" aria-controls="inspector" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>Switching</button><span class="dot" aria-hidden="true"></span></div>
+              <div style="--x:28.3%;--y:81%;--dx:49.7%;--dy:64.75%"><button type="button" data-device="support" aria-controls="inspector" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-support"/></svg>IT support</button><span class="dot" aria-hidden="true"></span></div>
+            </div>
           </div>
-        </nav>
+          <div class="console">
+            <span class="hint">Select a device to explore</span>
+            <button type="button" class="wiring" role="switch" aria-checked="false"><span></span>Trace wiring</button>
+          </div>
+        </div>
       </div>
-      <div class="runway" aria-hidden="true"></div>
-    </div>
+    </section>
+
+    <nav class="quick" aria-label="Find a service">
+      <div class="shell">
+        <a href="#network"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>Networking</a>
+        <a href="#wifi"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Business Wi-Fi</a>
+        <a href="#camera"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Security cameras</a>
+        <a href="#shield"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Cybersecurity</a>
+        <a href="#support"><svg class="icon" aria-hidden="true"><use href="#i-support"/></svg>IT support</a>
+        <a class="extra" href="#cloud"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Servers &amp; VPN</a>
+      </div>
+    </nav>
 
     <section id="services" class="paper section">
       <div class="shell split">
@@ -226,8 +291,10 @@
         <a href="#contact" class="text-link" data-service="">Ask about this service <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
       </div>
     </dialog>
-    <section class="section about" id="approach">
-      <div class="shell split">
+    <section class="about" id="approach">
+      <!-- Tampa photograph from Unsplash, images.unsplash.com/photo-1561063139-e183e66909c4 -->
+      <div class="skyline"><img src="assets/tampa.webp" alt="Tampa’s downtown skyline and convention center along the waterfront at dusk" width="1536" height="1024" loading="lazy"></div>
+      <div class="shell split section">
         <div class="intro">
           <div class="eyebrow">About NetWired</div>
           <h2>Based in <br>Tampa Bay<span>.</span></h2>
@@ -266,18 +333,18 @@
             <label>Your name<input name="name" required autocomplete="name" placeholder="Full name" maxlength="80" pattern=".*\S.*"></label>
             <label>Email address<input name="email" required type="email" autocomplete="email" placeholder="you@company.com" maxlength="150"></label>
           </div>
-          <label>What do you need help with?
-            <select name="service">
-              <option value="general">General inquiry</option>
-              <option value="network">Switching &amp; cabling</option>
-              <option value="wifi">Business Wi-Fi</option>
-              <option value="camera">Security cameras</option>
-              <option value="shield">Cybersecurity</option>
-              <option value="support">Managed IT support</option>
-              <option value="accounts">Microsoft 365 &amp; user access</option>
-              <option value="cloud">Servers &amp; remote access</option>
-            </select>
-          </label>
+          <fieldset class="choices">
+            <legend>What do you need help with? <span>Select any that apply.</span></legend>
+            <div>
+              <label><input type="checkbox" name="service" value="network"><span>Switching &amp; cabling</span></label>
+              <label><input type="checkbox" name="service" value="wifi"><span>Business Wi-Fi</span></label>
+              <label><input type="checkbox" name="service" value="camera"><span>Security cameras</span></label>
+              <label><input type="checkbox" name="service" value="shield"><span>Cybersecurity</span></label>
+              <label><input type="checkbox" name="service" value="support"><span>Managed IT support</span></label>
+              <label><input type="checkbox" name="service" value="accounts"><span>Microsoft 365 &amp; user access</span></label>
+              <label><input type="checkbox" name="service" value="cloud"><span>Servers &amp; remote access</span></label>
+            </div>
+          </fieldset>
           <label>Project details<textarea name="message" required rows="4" maxlength="900" placeholder="What’s going on? Include your city and any timing you have in mind."></textarea></label>
           <div class="submit-row">
             <button class="button primary" type="submit">Open email draft <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></button>

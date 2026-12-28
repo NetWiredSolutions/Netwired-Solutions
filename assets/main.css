@@ -74,7 +74,7 @@ img,svg {display: block; max-width: 100%}
   left: -26px;
   top: calc(100% + 18px);
   width: 286px;
-  max-height: calc(100svh - var(--mast) - 16px);
+  max-height: calc(100svh - var(--mast) - 46px);
   overflow: auto;
   background: #0d1b2c;
   border: 1px solid #323233;
@@ -89,48 +89,7 @@ img,svg {display: block; max-width: 100%}
 .call {border: 1px solid #425166; border-radius: 8px; gap: 10px; font-weight: 700; padding: 12px 21px; font-size: 15px; letter-spacing: -.018em}
 .menu-button {display: none}
 
-/* Featured services */
-.hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: #040d19;
-  --stage-height: clamp(580px, calc(100svh - var(--mast) - clamp(98px,8.2vw,138px)), 820px);
-}
-.visual {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: -1;
-  background: #06101c;
-}
-.visual img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.visual img:first-child {object-position: 66% 28%; transform: scale(1.22); transform-origin: 69% 39%}
-.visual img:nth-child(2) {
-  left: 36%;
-  width: 65%;
-  opacity: 0;
-  mask-image: linear-gradient(to right, transparent, #000 32%);
-}
-.visual img:nth-child(3) {opacity: 0; object-position: 67% center}
-.visual::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg,#040d19fc 0%,#05101ff2 23%,#05101fd9 39%,#05101f24 72%,#05101f05),
-    linear-gradient(0deg,#020913ef 0%, transparent 42%, #05162642 100%);
-}
-.stage {min-height: var(--stage-height); display: flex; align-items: center; position: relative; pointer-events: none; padding: 68px 0 115px}
-.stage>* {pointer-events: auto}
-.eyebrow,.caption small,.figure-link,.counter {
+.eyebrow,.caption small {
   display: flex; gap: 12px; align-items: center; text-transform: uppercase;
   font: 400 12px/1.35 var(--mono); letter-spacing: .11em;
 }
@@ -141,7 +100,7 @@ img,svg {display: block; max-width: 100%}
 .location {color: #eff6ff; margin-bottom: 26px}
 h1,h2,h3 {text-wrap: balance}
 h1 {
-  font-size: clamp(62px,7.1vw,114px);
+  font-size: clamp(62px,6.35vw,101px);
   line-height: .99;
   letter-spacing: -.056em;
   margin-left: -.048em;
@@ -156,7 +115,7 @@ h1 span {color: #9bc6ff; letter-spacing: -.056em}
   letter-spacing: -.018em;
   text-wrap: pretty;
 }
-.actions,.controls,.button,.round,.submit-row,.text-link,.copy,.top-link {display: flex; align-items: center}
+.actions,.button,.round,.submit-row,.text-link,.copy,.top-link {display: flex; align-items: center}
 .actions {margin-top: 34px; gap: 15px}
 .button {
   min-height: 56px;
@@ -171,15 +130,7 @@ h1 span {color: #9bc6ff; letter-spacing: -.056em}
 .button .icon {width: 19px; height: 19px; stroke-width: 2.2; transition: transform .24s}
 .primary {background: #1864df; color: white}
 .outline,.round {border: 1px solid #ffffff52; background: #09090959; color: #fff}
-.controls,.figure-link {position: absolute; bottom: 37px}
-.controls {gap: 10px; left: 0}
 .round {width: 45px; height: 45px; flex-shrink: 0}
-.counter {font-size: 13px; letter-spacing: .02em; margin-left: 13px; color: #b7c6d7; gap: 14px}
-.counter span {color: white}
-.progress {width: 106px; height: 2px; background: #ffffff3a}
-.progress::after {content: ""; display: block; width: 33.334%; height: 2px; background: var(--accent); transform: translateX(var(--offset,0)); transition: transform .4s}
-.figure-link {right: 0; height: 45px; gap: 10px; color: #eee; font-size: 11px; letter-spacing: .1em}
-.figure-link .icon {width: 15px; height: 15px}
 #main:focus {outline: none}
 .quick {border-block: 1px solid var(--line); background: #0b1524}
 .quick .shell {display: flex; align-items: center; justify-content: space-between; min-height: clamp(98px,8.2vw,138px)}
@@ -241,9 +192,8 @@ dialog img {width: 100%; max-height: 56svh; object-fit: contain; background: #05
 form:not([hidden]) {display: grid; gap: 21px; min-width: 0}
 .pair {display: grid; grid-template-columns: 1fr 1fr; gap: 16px}
 label {display: grid; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -.014em; min-width: 0}
-input,select,textarea {width: 100%; min-width: 0; padding: 15px; background: white; border: 1px solid #cdcdca; border-radius: 8px; font-size: 16px; font-weight: 400}
-input,select {height: 55px}
-select {padding-block: 0}
+input:not([type=checkbox],[type=range]),textarea {width: 100%; min-width: 0; padding: 15px; background: white; border: 1px solid #cdcdca; border-radius: 8px; font-size: 16px; font-weight: 400}
+input:not([type=checkbox],[type=range]) {height: 55px}
 textarea {resize: vertical}
 input::placeholder,textarea::placeholder {color: #67676d; opacity: 1}
 .submit-row {gap: 25px; flex-wrap: wrap}
@@ -254,7 +204,7 @@ footer .shell {display: flex; justify-content: space-between; align-items: cente
 footer small {color: #b8c6d9}
 footer .brand small {color: white}
 @media (hover:hover) {
-  .bar nav a:hover,.dropdown summary:hover,.quick a:hover,.figure-link:hover,.top-link:hover,.detail .text-link:hover {color: var(--accent)}
+  .bar nav a:hover,.dropdown summary:hover,.quick a:hover,.top-link:hover,.detail .text-link:hover {color: var(--accent)}
   .call:hover,.outline:hover {border-color: #a0a0a0; background: #112338}
   .primary:hover {background: #2262ce; transform: translateY(-2px)}
   .primary:hover .icon {transform: translate(2px,-2px)}
@@ -265,7 +215,6 @@ footer .brand small {color: white}
 }
 @media (max-width: 1120px) {
   :root {--gutter: 5vw; --mast: 78px}
-  .hero {--stage-height: clamp(562px,calc(100svh - var(--mast) - 110px),666px)}
   .lede {max-width: 40vw}
   .actions {gap: 12px}
   .button {padding: 0 21px; gap: 14px; font-size: 15px; min-height: 52px}
@@ -285,11 +234,7 @@ footer .brand small {color: white}
   .quick a {flex-direction: column; gap: 11px; text-align: center}
   .quick a:not(:first-child)::before {display: none}
   .quick .shell {min-height: 120px}
-  .hero {--stage-height: clamp(538px, calc(100svh - var(--mast) - 120px), 720px)}
-  h1 {font-size: 7.2vw}
-  .lede {max-width: 43vw}
   .button {gap: 12px; padding: 0 17px}
-  .figure-link {font-size: 10px}
   .split,#contact .split {grid-template-columns: 1fr; gap: 45px}
   .intro p {max-width: 560px}
   .intro br {display: none}
@@ -325,9 +270,6 @@ footer .brand small {color: white}
   .menu-button[aria-expanded=true] span:first-child {transform: translateY(4px) rotate(45deg)}
   .menu-button[aria-expanded=true] span+span {transform: translateY(-4px) rotate(-45deg)}
   .call {margin-left: auto; padding: 10px 14px}
-  .hero {--art: min(66vw,365px); touch-action: pan-y pinch-zoom}
-  .stage {display: block; min-height: 0; padding: clamp(32px,7vw,45px) 0 calc(var(--art) + 76px)}
-
   .location {margin-bottom: 20px}
   .eyebrow {font-size: 11px}
 
@@ -336,11 +278,7 @@ footer .brand small {color: white}
   .actions {margin-top: 24px; gap: 11px}
   .button {font-size: 15px; min-height: 50px; padding-inline: 20px; gap: 13px}
   .button .icon {width: 17px; height: 17px}
-  .controls,.figure-link {bottom: 22px}
   .round {height: 44px; width: 44px}
-  .controls {gap: 9px}
-  .counter {font-size: 12px; gap: 9px; margin-left: 7px}
-  .figure-link {font-size: 10px; letter-spacing: .06em; gap: 6px}
   .quick .shell {display: grid; grid-template-columns: repeat(3,1fr); padding-block: 24px; gap: 22px 8px}
   .quick a {gap: 8px; font-size: 14px}
   .quick .icon {width: 26px}
@@ -374,10 +312,6 @@ footer .brand small {color: white}
   .call span {display: none}
   .bar {gap: 12px}
   .button {font-size: 14px; padding-inline: clamp(13px,4.3vw,20px); gap: 12px}
-  .lede {min-height: 4.56em}
-  .figure-link {line-height: 1.5}
-
-
   .pair {grid-template-columns: 1fr}
 
   .service>div {padding-left: 0}
@@ -392,46 +326,158 @@ footer .brand small {color: white}
   .submit-row {gap: 12px}
   .methods {font-size: 14px}
 }
+
+/* Office walkthrough */
+html:not(.js) .menu-button,.hero:not(.ready) :is(.drawing,.hotspots,.console) {display: none}
+.hero {
+  background: radial-gradient(ellipse 46% 78% at 76% 45%,#163756 0%,#0a1e35 48%,transparent 95%),#050e1a;
+  overflow: hidden;
+}
+.stage {display: grid; grid-template-columns: 47% 53%; align-items: center; position: relative; padding-block: clamp(36px,3.7vw,68px) clamp(24px,2.4vw,44px); min-height: clamp(570px,46vw,730px)}
+.pitch {position: relative; z-index: 1; margin-bottom: 22px}
+.pitch .lede {max-width: min(94%,460px); color: #c8d6e9}
+.explorer {width: 109%; position: relative; isolation: isolate}
+.explorer::before {
+  content: ""; position: absolute; inset: -25% -45% -30%; z-index: -1;
+  background:
+    repeating-linear-gradient(23deg,transparent 0 42px,#559bec26 42px 43px),
+    repeating-linear-gradient(141deg,transparent 0 54px,#559bec26 54px 55px);
+  mask-image: radial-gradient(ellipse 51% 50% at 54% 47%,#000 22%,transparent 91%);
+}
+.office {position: relative; margin: 0 auto}
+.office img {width: 100%; height: auto; filter: drop-shadow(0 26px 22px #0007)}
+.drawing {width: 100%; height: 100%; position: absolute; inset: 0; overflow: visible; pointer-events: none}
+.leaders {stroke: #a5d5ff; fill: none; stroke-width: 2; filter: drop-shadow(0 1px 1px #002660)}
+.hotspots button,.dot {position: absolute; transform: translate(-50%,-50%); cursor: pointer}
+.hotspots button {
+  width: max-content; left: var(--x); top: var(--y); display: flex; align-items: center; gap: 9px;
+  color: #f7faff; background: #0a1f37f7; border: 1px solid #6383a6; border-radius: 9px;
+  padding: 10px 15px; font-size: clamp(14px,1.05vw,17px); font-weight: 700; letter-spacing: -.018em;
+  line-height: 1.25; white-space: nowrap; box-shadow: 0 6px 16px #04122259;
+  transition: background .2s, border-color .2s;
+}
+.hotspots .icon {color: #83c1ff; width: 19px; height: 19px}
+.dot {left: var(--dx); top: var(--dy); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center}
+.dot::before,.dot::after {content:""; position:absolute; width: 10px; height: 10px; border-radius: 50%; background: #126dff; border: 2px solid white; box-shadow: 0 0 0 6px #106aff42,0 1px 6px #001936b0}
+.dot::after {background: transparent; border-color: #0b71ff; opacity: 0; animation: locate 2.6s 2 ease-out; box-shadow: none}
+@keyframes locate {0% {transform: scale(1); opacity: .95} 60%,100% {transform: scale(2.4); opacity: 0}}
+.hotspots button[aria-pressed=true] {background: #0b62da; border-color: #e2f2ff}
+.hotspots button[aria-pressed=true] .icon {color: white}
+.hotspots button[aria-pressed=true]+.dot::before {box-shadow: 0 0 0 5px #008bff96}
+.console {position: relative; display: flex; gap: 26px; justify-content: center; align-items: center; font-size: 14px; letter-spacing: -.012em; margin-top: 1px}
+.hint {color: #c0d0e4}
+.wiring,.return {display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700}
+.wiring span {display: inline-flex; width: 36px; height: 21px; align-items: center; border-radius: 20px; padding: 3px; background: #43576d; transition: background .2s}
+.wiring span::before {content: ""; width: 15px; height: 15px; border-radius: 50%; background: white; transition: transform .2s}
+.wiring[aria-checked=true] span {background: #1670ef}
+.wiring[aria-checked=true] span::before {transform: translateX(15px)}
+.return {color: #97c6ff; font-size: 15px}
+.return .icon {width: 18px}
+.inspector[hidden] {display: none}
+.inspector h2 {font-size: clamp(41px,4vw,66px); margin-top: 15px}
+.inspector .lede {margin-top: 16px; min-height: 4.56em}
+.inspector .actions {margin-top: 24px}
+.inspector .button {gap: 11px; padding: 0 clamp(13px,1.5vw,24px)}
+.experiment {margin-top: 22px; max-width: min(94%,425px)}
+.angle label {display: flex; justify-content: space-between}
+.angle output {font-variant-numeric: tabular-nums; color: #a2cdff}
+.angle input {width: 100%; accent-color: #55a6ff; height: 30px; margin: 2px 0 0; vertical-align: middle; cursor: ew-resize}
+.modes:not([hidden]) {display: flex; gap: 4px; border: 1px solid #364c62; border-radius: 10px; padding: 4px; background: #081728}
+.modes button {flex: 1; border-radius: 6px; padding: 11px 2px; color: #d0def2; font-size: 14px; line-height: 1.3; font-weight: 700}
+.modes button[aria-pressed=true] {color: #09274b; background: #dbecff}
+.add[aria-pressed=true] {background: #0c3860; color: #d9ebff; box-shadow: inset 0 0 0 1px #659dcd}
+@media (hover:hover) {
+  .hotspots>div:hover button,.hotspots button:focus-visible {background: #1453a4; border-color: #e0f0ff}
+  .hotspots>div:hover .icon,.modes button[aria-pressed=false]:hover,.return:hover {color: white}
+}
+.es-wifi,.es-camera,.es-support,.wire,.remote-icon {opacity: 0; transition: opacity .26s ease}
+[data-current=wifi] .es-wifi,[data-current=camera] .es-camera,[data-current=support] .es-support,
+.remote .remote-icon,.wire.lit {opacity: 1}
+.es-wifi {fill: none; stroke: #86f5ff; stroke-width: 4; transition: opacity .25s,transform .56s cubic-bezier(.2,.8,.2,1)}
+.wire {fill: none; stroke: #0864e4; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round}
+.wire use+use {stroke: #bbfaff; stroke-width: 4; stroke-dasharray: 14 30}
+.lit use+use {animation: transfer .8s linear infinite}
+@keyframes transfer {to {stroke-dashoffset: -44}}
+@media (max-width: 1120px) {
+  .stage {min-height: 556px}
+  .explorer {width: 106%}
+  .hotspots button {padding: 9px 12px; gap: 6px}
+  .inspector .button {gap: 8px}
+  .pitch .lede {font-size: 17px}
+}
+@media (min-width:761px) and (max-width:960px) {
+  h1 {font-size: 6.8vw}
+  .pitch .button {font-size: 14px; padding: 0 12px; gap: 8px}
+  .pitch .actions {gap: 10px}
+  .inspector .lede {font-size: 16px; min-height: 6.08em}
+  .console {gap: 16px; font-size: 13px}
+  .hotspots button {padding: 8px 10px; font-size: 13px}
+  .inspector h2 {font-size: min(4.25vw,37px)}
+  .review .icon {display: none}
+}
+@media (max-width:760px) {
+  .stage {display: block; min-height: auto; padding: 34px 0 18px}
+  .hero {background: radial-gradient(ellipse 95% 46% at 62% 74%,#163655,#091a2e 55%,transparent 96%),#050e1a}
+  .pitch {margin: 0}
+  .pitch .lede {max-width: 480px; font-size: clamp(16px,3.6vw,18px)}
+  .inspector h2 {margin-top: 9px; font-size: min(10.8vw,52px)}
+  .inspector .lede {min-height: 4.56em; margin-top: 13px}
+  .inspector .actions {margin-top: 18px}
+  .experiment {margin-top: 16px; max-width: 430px}
+  .explorer {width: min(105%,490px); left: 50%; transform: translateX(-50%); margin-top: 24px}
+  .hotspots button {font-size: 13px; gap: 6px; padding: 9px 10px; min-height: 38px}
+  .hotspots button::after {content:""; position:absolute; inset:-5px}
+  .hotspots .icon {width: 16px; height: 16px}
+  .dot::before,.dot::after {width: 7px; height: 7px}
+  .leaders {stroke-width: 3}
+  .quick a {font-size: clamp(12px,3.2vw,15px)}
+  .quick .shell {margin-inline: 3.5vw}
+  .dropdown-list {max-height: none}
+  .console {font-size: 13px; gap: 20px; margin-top: 5px}
+}
+@media (max-width:375px) {
+  .console {gap: 12px; font-size: 12px}
+  .hotspots button {padding: 8px; font-size: 12px}
+  .inspector .button {gap: 7px; padding-inline: 10px}
+  .angle input {height: 28px}
+  .review .icon {display: none}
+}
+.skyline {height: clamp(238px,38vw,640px); overflow: hidden; background: #0c1929}
+.skyline img {width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .skyline img {animation: waterfront linear both; animation-timeline: view(); animation-range: cover}
+    @keyframes waterfront {from {object-position: 50% 54%} to {object-position: 50% 18%}}
+    .gallery article {animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%}
+    @keyframes arrive {from {transform: translateY(28px); opacity: .55} to {transform: none; opacity: 1}}
+  }
+}
+.choices {min-width: 0; padding: 0; margin: 0; border: none}
+.choices legend {font-size: 15px; padding: 0; font-weight: 700; letter-spacing: -.014em}
+.choices legend span {color: #506078; font-weight: 400; display: inline-block}
+.choices>div {display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px}
+.choices label {display: flex; align-items: center; font-weight: 400; background: white; border-radius: 8px; padding: 10px 12px; font-size: 14px; border: 1px solid #c6d2df; cursor: pointer}
+.choices input {width: 16px; height: 16px; margin: 0; accent-color: #135fcb; cursor: pointer}
+.choices label:has(:checked) {background: #e5efff; border-color: #3579d3; color: #043574}
+
+
+@media (max-width: 760px) {
+  .inspector h2 {letter-spacing: -.056em}
+  .hero[data-current=network] .inspector h2 {font-size: min(9.25vw,47px)}
+}
+@media (max-width: 350px) {
+  .hotspots button {font-size: 11px; padding-inline: 6px}
+  .hotspots .icon {width: 14px}
+  .inspector .button {padding-inline: 8px; gap: 4px; font-size: 12px}
+}
+
+.scroll-lines {fill: none; stroke-width: 6; stroke: #0578ff; stroke-dasharray: 1; stroke-dashoffset: 1; pointer-events: none}
+.scroll-lines path:last-child {stroke-width: 7}
+.inspector:not([hidden]) {animation: reveal .28s ease-out}
+@keyframes reveal {from {opacity: .3; transform: translateY(6px)} to {opacity: 1; transform: none}}
+@media (prefers-reduced-motion:reduce) {.scroll-lines {display: none}}
+
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior: auto}
   *,*::before,*::after {transition: none !important; animation: none !important}
 }
-html:not(.js) .controls,html:not(.js) .menu-button {display: none}
-html:not(.js) .figure-link {left: 0; right: auto}
-
-
-/* Scroll sequence. The runway uses native vertical scroll and releases the frame at the last scene. */
-.journey {--travel: clamp(930px, 148svh, 1700px); position: relative}
-.journey.tracking .frame {position: sticky; top: var(--pin, var(--mast))}
-.journey.tracking .runway {height: var(--travel); pointer-events: none}
-.journey.tracking .frame {z-index: 1}
-.stage {z-index: 2}
-.pitch {width: fit-content}
-@media (min-width:761px) and (max-width:1120px) {.lede {min-height: 4.56em}}
-@media (max-width: 760px) {
-  .visual {height: calc(var(--art) + 125px); top: auto}
-  .quick a {font-size: clamp(12px,3.2vw,15px)}
-  .quick .shell {margin-inline: 3.5vw}
-  .dropdown-list {max-height: none}
-  .visual img:first-child {object-position: 65% 32%}
-  .visual img:nth-child(2) {width: 100%; left: 0; mask-image: none}
-  .visual::after {
-    background: linear-gradient(0deg,#040d19fc 0%, #040d19b5 18%, transparent 44%,#040d1914 63%,#040d19 97%);
-  }
-  .journey {--travel: clamp(850px,148svh,1350px)}
-
-  .figure-link {max-width: none; font-size: 10px; letter-spacing: .02em; white-space: nowrap}
-  .counter {gap: 8px; margin-left: 4px}
-  .progress {width: clamp(30px,9vw,52px)}
-}
-@media (max-width: 375px) {
-  .figure-link {font-size: 9px}
-  .figure-link span {max-width: 72px; white-space: normal; text-align: right}
-  .progress {width: 26px}
-  .counter {gap: 5px; margin-left: 0}
-}
-@media (prefers-reduced-motion: reduce) {
-  .journey .frame {position: static}
-  .journey .runway {display: none}
-}
-

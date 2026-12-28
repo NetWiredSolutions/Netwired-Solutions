@@ -69,7 +69,8 @@
   const status = form.querySelector('[role="status"]');
   const initialNote = status.textContent;
   const draft = find('#draft');
-  const {name, email, service, message} = form.elements;
+  const {name, email, message} = form.elements;
+  const categories = Array.from(form.querySelectorAll('[name="service"]'));
   const address = find('.methods a[href^="mailto:"]').href.slice(7);
   form.hidden = false;
   function clearFeedback() {
@@ -82,14 +83,18 @@
   document.querySelectorAll('a[href="#contact"]').forEach(link => {
     link.addEventListener('click', () => {
       if (link.dataset.service) {
-        service.value = link.dataset.service;
-        clearFeedback();
+        const input = categories.find(item => item.value === link.dataset.service);
+        if (input) {
+          input.checked = true;
+          input.dispatchEvent(new Event('input', {bubbles:true}));
+        }
       }
     });
   });
 
   function requestDetails() {
-    const topic = service.selectedOptions[0].textContent;
+    const topics = categories.filter(item => item.checked).map(item => item.nextElementSibling.textContent);
+    const topic = topics.join(', ') || 'General inquiry';
     const subject = 'NetWired quote request — ' + topic;
     const body = ['Name: ' + name.value.trim(), 'Email: ' + email.value.trim(),
       'Service: ' + topic, '', message.value.trim()].join('\r\n');
