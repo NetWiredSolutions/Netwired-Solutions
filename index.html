@@ -15,8 +15,9 @@
   <meta property="og:image:alt" content="Rack-mounted network switches and patch cables">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/main.css?v=photos2">
-  <script src="assets/main.js?v=photos2" defer></script>
+  <link rel="stylesheet" href="assets/main.css?v=tickets1">
+  <script src="assets/main.js?v=tickets1" defer></script>
+  <script src="assets/tickets.js?v=1" defer></script>
   <script src="assets/optics.js?v=office1" defer></script>
   <script type="application/ld+json">
   {
@@ -49,6 +50,106 @@
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="8.5" width="12" height="13" rx="2"/><path d="M5 16H3V2.5h12V5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <!-- Equipment pictograms shared by the service chooser and the ticket dialog. -->
+    <defs>
+      <linearGradient id="nw-ice" x2=".36" y2="1">
+        <stop stop-color="#fff"/><stop offset=".7" stop-color="#dceaff"/><stop offset="1" stop-color="#afc6eb"/>
+      </linearGradient>
+      <linearGradient id="nw-blue" x2=".8" y2=".9">
+        <stop stop-color="#6bbdff"/><stop offset=".5" stop-color="#207bf5"/><stop offset="1" stop-color="#0950c6"/>
+      </linearGradient>
+      <linearGradient id="nw-metal" x2="1" y2=".35">
+        <stop stop-color="#93abd0"/><stop offset=".5" stop-color="#dceaff"/><stop offset="1" stop-color="#5475a4"/>
+      </linearGradient>
+      <linearGradient id="nw-ink" x2=".8" y2="1">
+        <stop stop-color="#314e79"/><stop offset="1" stop-color="#071c3e"/>
+      </linearGradient>
+      <radialGradient id="nw-lens">
+        <stop stop-color="#010c21"/><stop offset=".55" stop-color="#19395e"/><stop offset=".8" stop-color="#327af1"/><stop offset="1" stop-color="#0e1e39"/>
+      </radialGradient>
+      <g id="nw-switch">
+        <path fill="#163661" d="M9 26 41 12l70 17v15L79 59 9 41Z"/>
+        <path fill="url(#nw-ice)" d="M9 26 41 12l70 17-32 14Z"/>
+        <path fill="#829fc9" d="m79 43 32-14v15L79 59Z"/>
+        <path fill="url(#nw-ink)" d="m9 26 70 17v16L9 41Z"/>
+        <path d="m90 44 15-7" stroke="#3a5983" stroke-dasharray="2 2" stroke-width="6"/>
+        <g transform="matrix(1 .24 0 1 16 32)">
+          <path stroke="#91b3d9" stroke-width="8" stroke-dasharray="7 2" d="M0 3h53"/>
+          <path stroke="#021733" stroke-width="6" stroke-dasharray="5 4" d="M1 3h53"/>
+          <path stroke="#59efcd" stroke-width="1.6" stroke-dasharray="3 6" d="M2 8h52"/>
+        </g>
+      </g>
+      <g id="nw-disc">
+        <path fill="url(#nw-metal)" d="M20 39c0 36 80 36 80 0Z"/>
+        <ellipse cx="60" cy="39" rx="40" ry="21" fill="url(#nw-ice)" stroke="#b6cce7"/>
+        <ellipse cx="60" cy="38" rx="21" ry="11.5" fill="#e5efff" stroke="#92c6ff" stroke-width="6"/>
+        <ellipse cx="60" cy="38" rx="21" ry="11.5" fill="none" stroke="#0874ff" stroke-width="3"/>
+      </g>
+    </defs>
+    <symbol id="art-network" viewBox="0 0 120 88">
+      <use href="#nw-switch" y="17"/><use href="#nw-switch" y="-3"/>
+      <path d="M30 33v9c0 13-11 5-11 13v1m37-16v7c0 13-17 6-17 13" fill="none" stroke="#40b4ff" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="art-wifi" viewBox="0 0 120 88">
+      <g fill="none" stroke="#87b8ff" stroke-width="2">
+        <ellipse cx="60" cy="48" rx="55" ry="31" opacity=".48"/>
+        <ellipse cx="60" cy="48" rx="47" ry="25"/>
+      </g>
+      <use href="#nw-disc"/>
+    </symbol>
+    <symbol id="art-camera" viewBox="0 0 120 88">
+      <g transform="rotate(-18 67 43)">
+        <path stroke="#5879a8" stroke-width="12" d="M80 49v18h20" fill="none"/>
+        <path stroke="#b0c6e7" stroke-width="7" d="M77 49v16h23" fill="none"/>
+        <ellipse cx="100" cy="66" rx="8" ry="14" fill="#7092bf"/>
+        <ellipse cx="97" cy="65" rx="8" ry="14" fill="url(#nw-ice)"/>
+        <path fill="url(#nw-ice)" stroke="#a4bee2" d="M33 18h48c26 0 26 48 0 48H33Z"/>
+        <path fill="#81a2d1" d="M33 58h48q12 0 17-8-4 16-17 16H33Z"/>
+        <ellipse cx="35" cy="42" rx="21" ry="24" fill="url(#nw-metal)"/>
+        <ellipse cx="34" cy="42" rx="17.5" ry="20.5" fill="url(#nw-ink)"/>
+        <ellipse cx="34" cy="42" rx="12.5" ry="14" fill="url(#nw-lens)" stroke="#5e91ce"/>
+        <ellipse cx="30" cy="37" rx="3" ry="3.5" fill="white"/>
+        <path d="M80 27q10 5 8 17" fill="none" stroke="#70a5f8" stroke-width="2"/>
+      </g>
+    </symbol>
+    <symbol id="art-shield" viewBox="0 0 120 88">
+      <path d="M63 5 96 17v21Q96 66 62 82L52 80 31 19Z" fill="#0c388a"/>
+      <path d="M55 5 89 18v19Q89 65 55 80 22 65 22 37V18Z" fill="url(#nw-blue)" stroke="#72baff" stroke-width="1.5"/>
+      <path d="M55 12 82 23v14q0 22-27 36-27-14-27-36V23Z" fill="#0355ce" stroke="#83ceff" stroke-width="1.3"/>
+      <path d="M55 12v61Q28 59 28 37V23Z" fill="#4593ff" opacity=".65"/>
+      <path d="m42 41 9 9 18-20" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="art-support" viewBox="0 0 120 88">
+      <path d="M9 60v4l72 18 31-15v-4Z" fill="#617da7"/>
+      <path d="m9 60 32-15 71 18-31 15Z" fill="url(#nw-metal)"/>
+      <path d="m23 59 19-10 60 15-19 9Z" fill="url(#nw-ink)"/>
+      <path d="M41 6 109 21v43L39 48V9Z" stroke="#7592bd" stroke-width="3" fill="#0b2444" stroke-linejoin="round"/>
+      <path d="m39 6 68 15v43L39 48Z" fill="#122c51"/>
+      <path d="m43 11 60 13v35L43 45Z" fill="url(#nw-blue)"/>
+      <path d="m49 31 11 2 5-7 6 18 6-14 5 10 15 3" stroke="white" stroke-width="3" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="art-accounts" viewBox="0 0 120 88">
+      <path d="M20 32 60 6l41 26-40 33Z" fill="url(#nw-ink)"/>
+      <rect x="31" y="12" width="58" height="58" rx="6" fill="url(#nw-ice)" stroke="#bdd6fa"/>
+      <circle cx="60" cy="25" r="7.5" fill="#226fee"/>
+      <path d="M45 44c0-15 30-15 30 0" fill="#226fee"/>
+      <path d="m20 32 40 25 41-25v38q0 6-6 6H26q-6 0-6-6Z" fill="url(#nw-blue)"/>
+      <path d="m20 33 37 24-35 17q-2-1-2-4Z" fill="#58adff"/>
+      <path d="m22 74 34-21q4-2 8 0l35 21q-1.5 2-5 2H27q-3 0-5-2Z" fill="url(#nw-blue)"/>
+    </symbol>
+    <symbol id="art-cloud" viewBox="0 0 120 88">
+      <g transform="translate(20 2) scale(.78)">
+        <use href="#nw-switch" y="39"/><use href="#nw-switch" y="18"/><use href="#nw-switch" y="-3"/>
+      </g>
+      <path fill="url(#nw-blue)" stroke="white" stroke-width="2.5" d="M22 79c-18 0-18-24-4-26 4-21 33-22 38-1 18-1 21 27 0 27Z"/>
+      <path stroke="white" stroke-width="3.5" d="M37 71V53m-7 7 7-7 7 7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="art-guide" viewBox="0 0 120 88">
+      <circle cx="60" cy="44" r="38" fill="#143f75" stroke="#4f83c6" stroke-width="1.4"/>
+      <circle cx="60" cy="44" r="30" fill="url(#nw-ink)" stroke="#90c7ff" stroke-dasharray="1 6.85" stroke-width="5"/>
+      <path d="M39 65 53 37 67 51Z" fill="#8cbfff"/><path d="M81 23 53 37 67 51Z" fill="white"/>
+      <circle cx="60" cy="44" r="4.5" fill="#1770ed" stroke="#e8f1ff" stroke-width="2"/>
+    </symbol>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
@@ -58,19 +159,7 @@
         <span>NetWired<small>Solutions</small></span>
       </a>
       <nav id="main-links" aria-label="Main">
-        <details class="dropdown">
-          <summary>Services <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-          <div class="dropdown-list">
-            <a href="#network"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>Switching &amp; cabling</a>
-            <a href="#wifi"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Business Wi-Fi</a>
-            <a href="#camera"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Security cameras</a>
-            <a href="#shield"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Cybersecurity</a>
-            <a href="#support"><svg class="icon" aria-hidden="true"><use href="#i-support"/></svg>Managed IT support</a>
-            <a href="#accounts"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Microsoft 365 &amp; access</a>
-            <a href="#cloud"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Servers &amp; remote access</a>
-            <a href="#services">All services <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
-          </div>
-        </details>
+        <a href="#services">Services</a>
         <a href="#work">Installations</a>
         <a href="#approach">About</a>
         <a href="#contact">Contact</a>
@@ -175,75 +264,88 @@
       </div>
     </section>
 
-    <nav class="quick" aria-label="Find a service">
+    <section id="services" class="paper section" aria-labelledby="services-title">
       <div class="shell">
-        <a href="#network"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>Networking</a>
-        <a href="#wifi"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Business Wi-Fi</a>
-        <a href="#camera"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Security cameras</a>
-        <a href="#shield"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Cybersecurity</a>
-        <a href="#support"><svg class="icon" aria-hidden="true"><use href="#i-support"/></svg>IT support</a>
-        <a class="extra" href="#cloud"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Servers &amp; VPN</a>
-      </div>
-    </nav>
-
-    <section id="services" class="paper section">
-      <div class="shell split">
-        <div class="intro">
-          <div class="eyebrow">Our services</div>
-          <h2>How can <br>we help<span>?</span></h2>
-          <p>Need help with a single issue or a full office buildout? We take on individual projects without requiring a monthly IT contract.</p>
-          <a href="#contact" class="text-link">Talk through a project <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
+        <div class="service-lead">
+          <div>
+            <div class="eyebrow">Our services</div>
+            <h2 id="services-title">How can we help<span>?</span></h2>
+          </div>
+          <p>Pick a service to start a ticket. We handle one-time fixes and full installations without a monthly contract.</p>
         </div>
-        <div class="service-list">
-          <details class="service" id="network" open>
-            <summary><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>Switching &amp; cabling <svg class="icon expand" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div>
-              <p>We install racks, patch panels, and structured cabling. We configure routers, managed switches, and firewalls, separate staff and guest traffic with VLANs, and troubleshoot DNS and DHCP issues.</p>
-              <a href="#contact" data-service="network" class="text-link">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
-            </div>
-          </details>
-          <details class="service" id="wifi">
-            <summary><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Business Wi-Fi <svg class="icon expand" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div>
-              <p>We measure coverage in offices, meeting rooms, and shared spaces. Then we install access points, set up guest Wi-Fi, and test the connection on your devices.</p>
-              <a href="#contact" data-service="wifi" class="text-link">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
-            </div>
-          </details>
-          <details class="service" id="camera">
-            <summary><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Security cameras <svg class="icon expand" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div>
-              <p>We plan coverage around entrances, parking areas, and other priority spots. We install IP cameras, PoE switches, and network video recorders, then show you how to find and export footage.</p>
-              <a href="#contact" data-service="camera" class="text-link">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
-            </div>
-          </details>
-          <details class="service" id="shield">
-            <summary><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Cybersecurity <svg class="icon expand" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div>
-              <p>We review firewall rules, permissions, remote access, and multifactor authentication. You get a prioritized list of fixes. For penetration testing, we agree on scope and get written authorization first.</p>
-              <a href="#contact" data-service="shield" class="text-link">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
-            </div>
-          </details>
-          <details class="service" id="support">
-            <summary><svg class="icon" aria-hidden="true"><use href="#i-support"/></svg>Managed IT support <svg class="icon expand" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div>
-              <p>We troubleshoot computers, applications, printers, and connectivity on site or remotely. When your office moves or your hardware needs an upgrade, we plan the migration and get your team back online.</p>
-              <a href="#contact" data-service="support" class="text-link">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
-            </div>
-          </details>
-          <details class="service" id="accounts">
-            <summary><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Microsoft 365 &amp; user access <svg class="icon expand" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div>
-              <p>We set up accounts and permissions in Active Directory and Microsoft Entra ID. We also resolve Exchange Online issues with shared mailboxes, SMTP, sign-ins, and email delivery.</p>
-              <a href="#contact" data-service="accounts" class="text-link">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
-            </div>
-          </details>
-          <details class="service" id="cloud">
-            <summary><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Servers &amp; remote access <svg class="icon expand" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div>
-              <p>We configure cloud services and VPNs, support Windows and Linux servers, and troubleshoot file sharing, backups, and permissions.</p>
-              <a href="#contact" data-service="cloud" class="text-link">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></a>
-            </div>
-          </details>
+        <div class="service-grid">
+          <article id="network" class="service">
+            <a href="#contact" class="pick-service" data-service="network">
+              <svg class="equipment" aria-hidden="true" viewBox="0 0 120 88"><use href="#art-network"/></svg>
+              <svg class="icon launch" aria-hidden="true"><use href="#i-upRight"/></svg>
+              <strong>Networking</strong>
+              <span>Switches &amp; cabling</span>
+            </a>
+            <p class="service-copy">We install racks, patch panels, and structured cabling. We configure routers, managed switches, and firewalls, separate staff and guest traffic with VLANs, and troubleshoot DNS and DHCP issues.</p>
+          </article>
+          <article id="wifi" class="service">
+            <a href="#contact" class="pick-service" data-service="wifi">
+              <svg class="equipment" aria-hidden="true" viewBox="0 0 120 88"><use href="#art-wifi"/></svg>
+              <svg class="icon launch" aria-hidden="true"><use href="#i-upRight"/></svg>
+              <strong>Business Wi-Fi</strong>
+              <span>Coverage &amp; access points</span>
+            </a>
+            <p class="service-copy">We measure coverage in offices, meeting rooms, and shared spaces. Then we install access points, set up guest Wi-Fi, and test the connection on your devices.</p>
+          </article>
+          <article id="camera" class="service">
+            <a href="#contact" class="pick-service" data-service="camera">
+              <svg class="equipment" aria-hidden="true" viewBox="0 0 120 88"><use href="#art-camera"/></svg>
+              <svg class="icon launch" aria-hidden="true"><use href="#i-upRight"/></svg>
+              <strong>Security cameras</strong>
+              <span>Installation &amp; recording</span>
+            </a>
+            <p class="service-copy">We plan coverage around entrances, parking areas, and other priority spots. We install IP cameras, PoE switches, and network video recorders, then show you how to find and export footage.</p>
+          </article>
+          <article id="shield" class="service">
+            <a href="#contact" class="pick-service" data-service="shield">
+              <svg class="equipment" aria-hidden="true" viewBox="0 0 120 88"><use href="#art-shield"/></svg>
+              <svg class="icon launch" aria-hidden="true"><use href="#i-upRight"/></svg>
+              <strong>Cybersecurity</strong>
+              <span>Firewalls &amp; account safety</span>
+            </a>
+            <p class="service-copy">We review firewall rules, permissions, remote access, and multifactor authentication. You get a prioritized list of fixes. For penetration testing, we agree on scope and get written authorization first.</p>
+          </article>
+          <article id="support" class="service">
+            <a href="#contact" class="pick-service" data-service="support">
+              <svg class="equipment" aria-hidden="true" viewBox="0 0 120 88"><use href="#art-support"/></svg>
+              <svg class="icon launch" aria-hidden="true"><use href="#i-upRight"/></svg>
+              <strong>IT support</strong>
+              <span>Computers &amp; printers</span>
+            </a>
+            <p class="service-copy">We troubleshoot computers, applications, printers, and connectivity on site or remotely. When your office moves or your hardware needs an upgrade, we plan the migration and get your team back online.</p>
+          </article>
+          <article id="accounts" class="service">
+            <a href="#contact" class="pick-service" data-service="accounts">
+              <svg class="equipment" aria-hidden="true" viewBox="0 0 120 88"><use href="#art-accounts"/></svg>
+              <svg class="icon launch" aria-hidden="true"><use href="#i-upRight"/></svg>
+              <strong>Microsoft 365</strong>
+              <span>Email &amp; user access</span>
+            </a>
+            <p class="service-copy">We set up accounts and permissions in Active Directory and Microsoft Entra ID. We also resolve Exchange Online issues with shared mailboxes, SMTP, sign-ins, and email delivery.</p>
+          </article>
+          <article id="cloud" class="service">
+            <a href="#contact" class="pick-service" data-service="cloud">
+              <svg class="equipment" aria-hidden="true" viewBox="0 0 120 88"><use href="#art-cloud"/></svg>
+              <svg class="icon launch" aria-hidden="true"><use href="#i-upRight"/></svg>
+              <strong>Servers &amp; VPN</strong>
+              <span>Backups &amp; remote access</span>
+            </a>
+            <p class="service-copy">We configure cloud services and VPNs, support Windows and Linux servers, and troubleshoot file sharing, backups, and permissions.</p>
+          </article>
+          <article id="guide" class="service">
+            <a href="#contact" class="pick-service" data-service="guide">
+              <svg class="equipment" aria-hidden="true" viewBox="0 0 120 88"><use href="#art-guide"/></svg>
+              <svg class="icon launch" aria-hidden="true"><use href="#i-upRight"/></svg>
+              <strong>Not sure?</strong>
+              <span>Help me choose</span>
+            </a>
+            <p class="service-copy">Choose the closest match. We’ll use your answers to put your request in the right category.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -285,7 +387,7 @@
         </div>
       </div>
     </section>
-    <dialog aria-labelledby="detail-title">
+    <dialog id="photo-viewer" aria-labelledby="detail-title">
       <button class="round close" aria-label="Close photo" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
       <img alt="">
       <div class="detail">
@@ -325,14 +427,15 @@
         <div class="intro">
           <div class="eyebrow">Get a quote</div>
           <h2>Tell us about <br>your project<span>.</span></h2>
-          <p>Call us directly or use the form to prepare a quote request by email.</p>
+          <p>Call us directly or select the services you need for a single quote.</p>
           <div class="methods">
             <a href="tel:+18133654815"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>(813) 365-4815</a>
             <a href="mailto:contactnetwiredsolutions@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>contactnetwiredsolutions@gmail.com</a>
             <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Tampa Bay, Florida</span>
           </div>
         </div>
-        <form id="quote" hidden>
+        <form id="quote" method="dialog" hidden>
+          <input class="bot-field" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="pair">
             <label>Your name<input name="name" required autocomplete="name" placeholder="Full name" maxlength="80" pattern=".*\S.*"></label>
             <label>Email address<input name="email" required type="email" autocomplete="email" placeholder="you@company.com" maxlength="150"></label>
@@ -351,14 +454,75 @@
           </fieldset>
           <label>Project details<textarea name="message" required rows="4" maxlength="900" placeholder="What’s going on? Include your city and any timing you have in mind."></textarea></label>
           <div class="submit-row">
-            <button class="button primary" type="submit">Open email draft <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></button>
+            <button class="button primary" type="submit">Review request <svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></button>
             <button class="copy" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy details</button>
           </div>
-          <p role="status">Review and send the request in your email app. You can also copy the details into webmail.</p>
+          <p role="status">You’ll review your request before sending. Leave out passwords and private information.</p>
           <textarea aria-label="Your request, ready to copy" id="draft" hidden readonly rows="7"></textarea>
         </form>
       </div>
     </section>
+    <dialog id="ticket" aria-labelledby="ticket-title" class="paper">
+      <div class="ticket-bar">
+        <div><svg class="icon" aria-hidden="true"><use href="#i-support"/></svg><span id="ticket-type">Service request</span></div>
+        <button type="button" class="ticket-close" aria-label="Close ticket"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="ticket-content">
+        <div class="ticket-phase">
+          <span id="step-label"></span>
+          <span id="reference"></span>
+        </div>
+        <h2 id="ticket-title" tabindex="-1"></h2>
+        <div id="topic-step" hidden>
+          <p id="topic-summary"></p>
+          <div class="topic-options"></div>
+          <button class="change-service" type="button"><svg class="icon back" aria-hidden="true"><use href="#i-right"/></svg> All services</button>
+        </div>
+        <form id="ticket-fields" method="dialog" hidden>
+          <div class="reason"><span></span><button class="step-back" type="button">Change</button></div>
+          <fieldset class="timing">
+            <legend>When do you need help?</legend>
+            <div>
+              <label><input type="radio" name="timing" value="Urgent" required><span>Urgent</span></label>
+              <label><input type="radio" name="timing" value="This week"><span>This week</span></label>
+              <label><input type="radio" name="timing" value="Flexible"><span>Flexible</span></label>
+            </div>
+          </fieldset>
+          <div class="urgency" hidden>For urgent issues, call <a href="tel:+18133654815">(813) 365-4815</a>.</div>
+          <div class="ticket-pair">
+            <label>Your name<input name="name" placeholder="Full name" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label>
+            <label>Email<input type="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength="150" required></label>
+            <label><span>Phone <em>Optional</em></span><input type="tel" name="phone" placeholder="Best callback number" autocomplete="tel" maxlength="30"></label>
+            <label><span>City <em>Optional</em></span><input name="city" placeholder="Service location" autocomplete="address-level2" maxlength="70"></label>
+          </div>
+          <label><span>Details <em id="detail-hint">Optional</em></span>
+            <textarea name="message" rows="2" maxlength="900" aria-describedby="privacy-hint"></textarea>
+          </label>
+          <p class="fine" id="privacy-hint">Leave out passwords, login codes and private records.</p>
+          <input class="bot-field" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="button primary">Review ticket <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </form>
+        <div id="review-step" hidden>
+          <div class="ticket-paper">
+            <div class="review-head"><span></span><b></b></div>
+            <dl></dl>
+          </div>
+          <p class="fine delivery">Send to NetWired Solutions via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a>, which keeps submissions for 30 days. Please omit passwords and sensitive information.</p>
+          <p class="ticket-status" role="status" hidden></p>
+          <div class="ticket-actions">
+            <button type="button" class="step-back edit-ticket"><svg class="icon back" aria-hidden="true"><use href="#i-right"/></svg> Edit</button>
+            <button type="button" class="primary button" id="send-ticket"><span>Send ticket</span><svg class="icon" aria-hidden="true"><use href="#i-upRight"/></svg></button>
+          </div>
+          <div class="ticket-tools">
+            <button type="button" id="copy-ticket"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy ticket</button>
+            <a id="email-ticket"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email instead</a>
+          </div>
+          <textarea id="ticket-backup" aria-label="Ticket details to copy" readonly rows="5" hidden></textarea>
+          <div id="copy-status" role="status"></div>
+        </div>
+      </div>
+    </dialog>
   </main>
   <footer>
     <div class="shell">

@@ -6,49 +6,30 @@
 
   const menu = find('.menu-button');
   const nav = find('#main-links');
-  const dropdown = find('.dropdown');
   function setMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
-    if (!open) dropdown.open = false;
   }
   menu.addEventListener('click', () => {
     const open = !nav.classList.contains('open');
     setMenu(open);
-    if (open) dropdown.querySelector('summary').focus({preventScroll:true});
+    if (open) nav.querySelector('a').focus({preventScroll:true});
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (dropdown.open) {
-      dropdown.open = false;
-      dropdown.querySelector('summary').focus();
-    } else if (nav.classList.contains('open')) {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
       setMenu(false);
       menu.focus();
     }
   });
   document.addEventListener('click', event => {
     if (!menu.contains(event.target) && (!nav.contains(event.target) || event.target.closest('a'))) setMenu(false);
-    if (!dropdown.contains(event.target)) dropdown.open = false;
   });
   document.addEventListener('focusin', event => {
-    if (!dropdown.contains(event.target)) dropdown.open = false;
     if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
   });
   matchMedia('(min-width:761px)').addEventListener('change', () => setMenu(false));
 
-  // Open a linked service before the browser measures its anchor destination.
-  function revealService(hash) {
-    const target = document.getElementById(hash.slice(1));
-    if (target?.classList.contains('service')) target.open = true;
-  }
-  revealService(location.hash);
-  addEventListener('hashchange', () => revealService(location.hash));
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', () => revealService(link.hash));
-  });
-
-  const dialog = find('dialog');
+  const dialog = find('#photo-viewer');
   document.querySelectorAll('.example').forEach(button => {
     button.addEventListener('click', () => {
       const img = button.querySelector('img');
@@ -83,7 +64,7 @@
     message.setCustomValidity('');
   }
   form.addEventListener('input', clearFeedback);
-  document.querySelectorAll('a[href="#contact"]').forEach(link => {
+  document.querySelectorAll('a[href="#contact"]:not(.pick-service)').forEach(link => {
     link.addEventListener('click', () => {
       if (link.dataset.service) {
         const input = categories.find(item => item.value === link.dataset.service);
@@ -97,11 +78,10 @@
 
   function requestDetails() {
     const topics = categories.filter(item => item.checked).map(item => item.nextElementSibling.textContent);
-    const topic = topics.join(', ') || 'General inquiry';
-    const subject = 'NetWired quote request — ' + topic;
-    const body = ['Name: ' + name.value.trim(), 'Email: ' + email.value.trim(),
-      'Service: ' + topic, '', message.value.trim()].join('\r\n');
-    return {subject, body};
+    return {
+      service: topics.join(', ') || 'General inquiry',
+      name: name.value.trim(), email: email.value.trim(), details: message.value.trim()
+    };
   }
   function validate() {
     message.setCustomValidity(message.value.trim() ? '' : 'Please describe your request.');
@@ -110,14 +90,14 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!validate()) return;
-    const {subject,body} = requestDetails();
-    status.textContent = 'Send the draft in your email app. If it didn’t open, copy the details and email ' + address + '.';
-    location.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    if (form.elements._honey.value) return;
+    form.dispatchEvent(new CustomEvent('review-quote', {detail: requestDetails()}));
   });
   find('.copy').addEventListener('click', async () => {
     if (!validate()) return;
-    const {subject,body} = requestDetails();
-    const text = subject + '\n\n' + body;
+    const info = requestDetails();
+    const text = ['NetWired quote request', 'Service: ' + info.service, 'Name: ' + info.name,
+      'Email: ' + info.email, '', info.details].join('\n');
     try {
       await navigator.clipboard.writeText(text);
       status.textContent = 'Copied. Paste into an email to ' + address + ' and send it when you’re ready.';
