@@ -1,0 +1,437 @@
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400;
+  src: url(DMSans_400Regular.woff) format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 700;
+  src: url(DMSans_700Bold.woff) format("woff");
+  font-display: swap;
+}
+
+:root {
+  --accent: #6baeff;
+  --light: #f7f9fc;
+  --ink: #091423;
+  --muted: #b8c6d9;
+  --line: #23334a;
+  --paper-line: #d0d8e2;
+  --mast: 86px;
+  --gutter: max(6.35vw, (100vw - 1376px) / 2);
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* {box-sizing: border-box}
+html {scroll-padding-top: var(--mast); scroll-behavior: smooth; -webkit-text-size-adjust: 100%}
+body {
+  margin: 0;
+  color: #fff;
+  background: #060f1c;
+  font: 400 16px/1.5 "DM Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body:has(dialog[open]) {overflow: hidden}
+h1,h2,h3,p,ol {margin: 0}
+a {color: inherit; text-decoration: none}
+button,input,textarea,select {color: inherit; font: inherit}
+button {border: 0; background: none; padding: 0}
+a,button,select,summary {cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation}
+summary {list-style: none}
+summary::-webkit-details-marker {display: none}
+img,svg {display: block; max-width: 100%}
+::selection {color: #080808; background: #bddbff}
+:focus-visible {outline: 3px solid #3487fa; outline-offset: 4px}
+.skip {position: fixed; top: -150px; left: 10px; padding: 16px; background: white; color: black; z-index: 30}
+.skip:focus {top: 10px}
+.shell {margin-inline: var(--gutter)}
+.icon {display: block; flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8}
+.back {transform: rotate(180deg)}
+
+/* Masthead */
+.mast {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: rgba(5,14,26,.97);
+  border-bottom: 1px solid #ffffff1f;
+  backdrop-filter: blur(20px);
+}
+.bar {display: flex; height: calc(var(--mast) - 1px); align-items: center; justify-content: space-between}
+.brand {display: inline-flex; align-items: center; gap: 10px; color: #fff}
+.brand svg {width: 47px}
+.brand span {font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: -.065em}
+.brand small {font-size: 10px; display: block; text-transform: uppercase; letter-spacing: .5em; margin: 5px 0 0 2px}
+.bar nav,.dropdown summary,.call,.dropdown-list a {display: flex; align-items: center}
+.bar nav {gap: clamp(28px,3.1vw,54px); font-size: 15px; font-weight: 700; letter-spacing: -.02em}
+.bar nav a,.dropdown summary {transition: color .2s}
+.dropdown {position: relative}
+.dropdown summary {gap: 7px}
+.dropdown summary .icon {width: 15px; height: 15px; stroke-width: 2.2}
+.dropdown[open] summary .icon {transform: rotate(180deg)}
+.dropdown-list {
+  position: absolute;
+  left: -26px;
+  top: calc(100% + 18px);
+  width: 286px;
+  max-height: calc(100svh - var(--mast) - 16px);
+  overflow: auto;
+  background: #0d1b2c;
+  border: 1px solid #323233;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 20px 65px #0008;
+}
+.dropdown-list a {gap: 14px; padding: 12px 14px; border-radius: 8px}
+.dropdown-list a:last-child {border-top: 1px solid var(--line); margin-top: 6px; justify-content: space-between}
+.dropdown-list .icon,.call .icon {color: var(--accent); width: 18px}
+.call,.button,.round {border-radius: 100px; justify-content: center; transition: border-color .24s, color .24s, background .24s, transform .24s}
+.call {border: 1px solid #425166; border-radius: 8px; gap: 10px; font-weight: 700; padding: 12px 21px; font-size: 15px; letter-spacing: -.018em}
+.menu-button {display: none}
+
+/* Featured services */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #040d19;
+  --stage-height: clamp(580px, calc(100svh - var(--mast) - clamp(98px,8.2vw,138px)), 820px);
+}
+.visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  background: #06101c;
+}
+.visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.visual img:first-child {object-position: 66% 28%; transform: scale(1.22); transform-origin: 69% 39%}
+.visual img:nth-child(2) {
+  left: 36%;
+  width: 65%;
+  opacity: 0;
+  mask-image: linear-gradient(to right, transparent, #000 32%);
+}
+.visual img:nth-child(3) {opacity: 0; object-position: 67% center}
+.visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,#040d19fc 0%,#05101ff2 23%,#05101fd9 39%,#05101f24 72%,#05101f05),
+    linear-gradient(0deg,#020913ef 0%, transparent 42%, #05162642 100%);
+}
+.stage {min-height: var(--stage-height); display: flex; align-items: center; position: relative; pointer-events: none; padding: 68px 0 115px}
+.stage>* {pointer-events: auto}
+.eyebrow,.caption small,.figure-link,.counter {
+  display: flex; gap: 12px; align-items: center; text-transform: uppercase;
+  font: 400 12px/1.35 var(--mono); letter-spacing: .11em;
+}
+.eyebrow {font-weight: 700}
+.eyebrow::before {content: ""; width: 27px; height: 2px; background: var(--accent)}
+.location::before {display: none}
+.location .icon {color: #81baff; width: 17px}
+.location {color: #eff6ff; margin-bottom: 26px}
+h1,h2,h3 {text-wrap: balance}
+h1 {
+  font-size: clamp(62px,7.1vw,114px);
+  line-height: .99;
+  letter-spacing: -.056em;
+  margin-left: -.048em;
+}
+h1 span {color: #9bc6ff; letter-spacing: -.056em}
+.lede {
+  margin-top: 25px;
+  max-width: min(38vw,510px);
+  font-size: clamp(17px,1.38vw,22px);
+  line-height: 1.52;
+  color: #dbe4f0;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+.actions,.controls,.button,.round,.submit-row,.text-link,.copy,.top-link {display: flex; align-items: center}
+.actions {margin-top: 34px; gap: 15px}
+.button {
+  min-height: 56px;
+  border-radius: 8px;
+  padding: 0 26px;
+  gap: 22px;
+  font-size: 16px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.button .icon {width: 19px; height: 19px; stroke-width: 2.2; transition: transform .24s}
+.primary {background: #1864df; color: white}
+.outline,.round {border: 1px solid #ffffff52; background: #09090959; color: #fff}
+.controls,.figure-link {position: absolute; bottom: 37px}
+.controls {gap: 10px; left: 0}
+.round {width: 45px; height: 45px; flex-shrink: 0}
+.counter {font-size: 13px; letter-spacing: .02em; margin-left: 13px; color: #b7c6d7; gap: 14px}
+.counter span {color: white}
+.progress {width: 106px; height: 2px; background: #ffffff3a}
+.progress::after {content: ""; display: block; width: 33.334%; height: 2px; background: var(--accent); transform: translateX(var(--offset,0)); transition: transform .4s}
+.figure-link {right: 0; height: 45px; gap: 10px; color: #eee; font-size: 11px; letter-spacing: .1em}
+.figure-link .icon {width: 15px; height: 15px}
+#main:focus {outline: none}
+.quick {border-block: 1px solid var(--line); background: #0b1524}
+.quick .shell {display: flex; align-items: center; justify-content: space-between; min-height: clamp(98px,8.2vw,138px)}
+.quick a {display: flex; align-items: center; gap: clamp(10px,1.1vw,19px); font-size: clamp(15px,1.25vw,21px); font-weight: 700; letter-spacing: -.03em; transition: color .2s}
+.quick .icon {width: clamp(26px,2.2vw,38px); height: auto; aspect-ratio: 1; color: var(--accent); stroke-width: 1.55}
+.quick a:not(:first-child)::before {content: ""; height: 34px; width: 1px; background: #2f3d52; margin-right: clamp(8px,1.7vw,32px)}
+
+/* Service directory and project examples */
+.section {padding-block: clamp(85px,8.4vw,146px)}
+.split {display: grid; grid-template-columns: .86fr 1.14fr; gap: 7vw; align-items: start}
+.paper {--accent: #1864df; color: var(--ink); background-color: var(--light)}
+h2 {font-size: clamp(56px,5.3vw,94px); letter-spacing: -.061em; line-height: 1.02; margin: 25px 0 0 -.048em}
+h2 span {color: var(--accent)}
+h3 {font-size: clamp(22px,1.85vw,32px); letter-spacing: -.045em; line-height: 1.23}
+.section p,.detail p {font-size: clamp(16px,1.17vw,19px); line-height: 1.65; color: var(--muted); letter-spacing: -.01em}
+.paper p {color: #535358}
+.intro p {max-width: 405px; margin-top: 24px; font-size: clamp(17px,1.32vw,21px)}
+.text-link,.copy,.top-link {font-size: 15px; letter-spacing: -.018em; gap: 12px; width: fit-content; font-weight: 700; transition: color .2s}
+.text-link {margin-top: 26px; padding: 6px 0; border-bottom: 1px solid currentColor}
+.text-link .icon,.top-link .icon {width: 17px; height: 17px}
+.service {border-top: 1px solid var(--paper-line); scroll-margin-top: 14px}
+.service-list,.steps {border-bottom: 1px solid var(--paper-line)}
+.service summary {display: flex; align-items: center; gap: 22px; font-size: clamp(21px,1.85vw,31px); font-weight: 700; letter-spacing: -.045em; padding: 23px 0; line-height: 1.2}
+.service .icon {width: 28px; height: 28px; stroke-width: 1.6; transition: color .2s,transform .2s}
+.service .expand {margin-left: auto; width: 22px}
+.service[open] .icon {color: #175dbd}
+.service[open] .expand {transform: rotate(45deg)}
+.service>div {padding: 0 34px 30px 50px}
+.service .text-link {margin-top: 14px}
+.work {background: #07111f}
+.gallery {display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(18px,2vw,36px); margin-top: 53px}
+.example {display: block; text-align: left; width: 100%}
+.photo {display: block; overflow: hidden; aspect-ratio: 1.38; border-radius: 15px; background: #191919}
+.photo img {object-fit: cover; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2,.7,.2,1)}
+.caption {display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 22px}
+.caption small {color: var(--accent); margin-bottom: 7px}
+.caption strong {display: block; font-size: clamp(20px,1.67vw,28px); line-height: 1.22; letter-spacing: -.045em}
+.gallery article p {margin-top: 15px}
+.js .gallery article p {display: none}
+dialog {width: min(760px,92vw); color: white; background: #121212; border-radius: 18px; padding: 0; border: 1px solid var(--line); overscroll-behavior: contain}
+dialog::backdrop {background: #000c; backdrop-filter: blur(8px)}
+.close {position: absolute; right: 14px; top: 14px; background: #0a0a0ae6}
+.close .icon {transform: rotate(45deg)}
+dialog img {width: 100%; max-height: 56svh; object-fit: contain; background: #050505}
+.detail {padding: clamp(20px,3vw,36px)}
+.detail p,.steps p {margin-top: 10px}
+.detail .text-link {color: var(--accent); margin-top: 18px}
+.about {background: #0c1929; border-top: 1px solid var(--line)}
+.steps {list-style: none; padding: 0; counter-reset: step; border-color: var(--line)}
+.steps li {padding: 25px 0 28px 60px; position: relative; counter-increment: step; border-top: 1px solid var(--line)}
+.steps li::before {content: "0" counter(step); color: var(--accent); font: 15px/1.2 var(--mono); position: absolute; left: 0; top: 32px}
+
+/* Contact */
+#contact .split {grid-template-columns: 1fr 1.1fr; gap: 5vw}
+#contact h2 {font-size: clamp(47px,5vw,82px)}
+.methods {display: grid; gap: 17px; margin-top: 36px; font-weight: 700; letter-spacing: -.02em; font-size: clamp(15px,1.2vw,20px)}
+.methods>* {display: flex; align-items: center; gap: 14px; overflow-wrap: anywhere}
+.methods .icon {color: #175dbd}
+form:not([hidden]) {display: grid; gap: 21px; min-width: 0}
+.pair {display: grid; grid-template-columns: 1fr 1fr; gap: 16px}
+label {display: grid; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -.014em; min-width: 0}
+input,select,textarea {width: 100%; min-width: 0; padding: 15px; background: white; border: 1px solid #cdcdca; border-radius: 8px; font-size: 16px; font-weight: 400}
+input,select {height: 55px}
+select {padding-block: 0}
+textarea {resize: vertical}
+input::placeholder,textarea::placeholder {color: #67676d; opacity: 1}
+.submit-row {gap: 25px; flex-wrap: wrap}
+.copy {gap: 9px; padding-block: 9px}
+.copy .icon {width: 17px}
+#quote p {font-size: 14px; line-height: 1.5; margin-top: -6px}
+footer .shell {display: flex; justify-content: space-between; align-items: center; gap: 25px; padding-block: 42px}
+footer small {color: #b8c6d9}
+footer .brand small {color: white}
+@media (hover:hover) {
+  .bar nav a:hover,.dropdown summary:hover,.quick a:hover,.figure-link:hover,.top-link:hover,.detail .text-link:hover {color: var(--accent)}
+  .call:hover,.outline:hover {border-color: #a0a0a0; background: #112338}
+  .primary:hover {background: #2262ce; transform: translateY(-2px)}
+  .primary:hover .icon {transform: translate(2px,-2px)}
+  .outline:hover .icon {transform: translateY(3px)}
+  .round:hover,.example:hover .round {background: #fff; color: var(--ink); border-color: white}
+  .example:hover img {transform: scale(1.05)}
+  .paper a:hover,.copy:hover,.service summary:hover {color: #175dbd}
+}
+@media (max-width: 1120px) {
+  :root {--gutter: 5vw; --mast: 78px}
+  .hero {--stage-height: clamp(562px,calc(100svh - var(--mast) - 110px),666px)}
+  .lede {max-width: 40vw}
+  .actions {gap: 12px}
+  .button {padding: 0 21px; gap: 14px; font-size: 15px; min-height: 52px}
+  .split {gap: 5vw}
+  .quick a:not(:first-child)::before {margin-right: 1.3vw}
+  .caption .round {width: 39px; height: 39px}
+  .caption .icon {width: 17px}
+}
+@media (max-width: 920px) {
+  :root {--mast: 72px}
+  .brand svg {width: 40px}
+  .brand span {font-size: 23px}
+  .brand small {font-size: 9px; letter-spacing: .46em; margin-top: 4px}
+  .brand {gap: 8px}
+  .bar nav {gap: 22px; font-size: 14px}
+  .call {font-size: 14px; padding: 11px 15px}
+  .quick a {flex-direction: column; gap: 11px; text-align: center}
+  .quick a:not(:first-child)::before {display: none}
+  .quick .shell {min-height: 120px}
+  .hero {--stage-height: clamp(538px, calc(100svh - var(--mast) - 120px), 720px)}
+  h1 {font-size: 7.2vw}
+  .lede {max-width: 43vw}
+  .button {gap: 12px; padding: 0 17px}
+  .figure-link {font-size: 10px}
+  .split,#contact .split {grid-template-columns: 1fr; gap: 45px}
+  .intro p {max-width: 560px}
+  .intro br {display: none}
+  .caption {align-items: flex-start; margin-top: 16px}
+  .photo {aspect-ratio: 1.05}
+  .caption strong {font-size: 18px}
+  .caption .round {width: 32px; height: 32px}
+}
+
+
+@media (min-width: 761px) {.quick .extra {display: none}}
+@media (max-width: 760px) {
+  :root {--gutter: 6vw; --mast: 70px}
+  .bar {gap: 14px}
+  .bar nav {
+    position: absolute;
+    display: none;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #081422;
+    max-height: calc(100svh - var(--mast));
+    overflow: auto;
+    padding: 8px var(--gutter) 22px;
+    box-shadow: 0 20px 50px #0005;
+    font-size: 19px;
+  }
+  .bar nav.open {display: block}
+  .bar nav>a,.dropdown summary {display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--line)}
+  .dropdown-list {position: static; width: 100%; margin-bottom: 16px; padding: 6px; font-size: 15px; box-shadow: none}
+  .menu-button {display: grid; align-content: center; justify-content: center; gap: 6px; width: 42px; height: 44px; margin-right: -8px}
+  .menu-button span {display: block; background: white; height: 2px; width: 23px; transition: transform .25s}
+  .menu-button[aria-expanded=true] span:first-child {transform: translateY(4px) rotate(45deg)}
+  .menu-button[aria-expanded=true] span+span {transform: translateY(-4px) rotate(-45deg)}
+  .call {margin-left: auto; padding: 10px 14px}
+  .hero {--art: min(66vw,365px); touch-action: pan-y pinch-zoom}
+  .stage {display: block; min-height: 0; padding: clamp(32px,7vw,45px) 0 calc(var(--art) + 76px)}
+
+  .location {margin-bottom: 20px}
+  .eyebrow {font-size: 11px}
+
+  h1 {font-size: min(14.1vw,88px); line-height: .99}
+  .lede {margin-top: 20px; max-width: 490px; font-size: clamp(16px,3.6vw,18px); min-height: 3.04em}
+  .actions {margin-top: 24px; gap: 11px}
+  .button {font-size: 15px; min-height: 50px; padding-inline: 20px; gap: 13px}
+  .button .icon {width: 17px; height: 17px}
+  .controls,.figure-link {bottom: 22px}
+  .round {height: 44px; width: 44px}
+  .controls {gap: 9px}
+  .counter {font-size: 12px; gap: 9px; margin-left: 7px}
+  .figure-link {font-size: 10px; letter-spacing: .06em; gap: 6px}
+  .quick .shell {display: grid; grid-template-columns: repeat(3,1fr); padding-block: 24px; gap: 22px 8px}
+  .quick a {gap: 8px; font-size: 14px}
+  .quick .icon {width: 26px}
+  .section {padding-block: 66px}
+  .split,#contact .split {gap: 32px}
+  h2,#contact h2 {font-size: clamp(43px,9.5vw,60px); margin-top: 18px}
+  .intro p {margin-top: 18px}
+  .text-link {margin-top: 16px}
+  .service summary {font-size: 21px; gap: 13px; padding-block: 20px}
+  .service .icon {width: 23px; height: 23px}
+  .service .expand {width: 20px}
+  .service>div {padding: 0 0 24px 36px}
+  .gallery {grid-template-columns: 1fr; gap: 35px; margin-top: 32px}
+  .photo {aspect-ratio: 1.65}
+  .caption {align-items: center}
+  .caption small {font-size: 11px}
+  .caption strong {font-size: 22px}
+  .caption .round {width: 42px; height: 42px}
+  .steps li {padding-left: 40px; padding-block: 24px}
+  .steps li::before {top: 28px; font-size: 14px}
+  .methods {margin-top: 24px; gap: 13px}
+  .methods>* {gap: 10px}
+  .methods .icon {width: 17px}
+  .submit-row {gap: 17px}
+  .copy {font-size: 14px}
+  footer .shell {display: grid; grid-template-columns: 1fr auto; padding-block: 32px}
+  footer .shell>small {grid-row: 2; grid-column: 1/-1}
+}
+@media (max-width: 530px) {
+  .call {border-radius: 50%; padding: 0; width: 41px; height: 41px; border-color: #ffffff40}
+  .call span {display: none}
+  .bar {gap: 12px}
+  .button {font-size: 14px; padding-inline: clamp(13px,4.3vw,20px); gap: 12px}
+  .lede {min-height: 4.56em}
+  .figure-link {line-height: 1.5}
+
+
+  .pair {grid-template-columns: 1fr}
+
+  .service>div {padding-left: 0}
+}
+@media (max-width: 375px) {
+  .actions {gap: 8px}
+  .button {gap: 8px; padding-inline: 12px; font-size: 13px; min-height: 47px}
+  .button .icon {width: 15px}
+  .service summary {font-size: 18px}
+
+  .copy {font-size: 13px}
+  .submit-row {gap: 12px}
+  .methods {font-size: 14px}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior: auto}
+  *,*::before,*::after {transition: none !important; animation: none !important}
+}
+html:not(.js) .controls,html:not(.js) .menu-button {display: none}
+html:not(.js) .figure-link {left: 0; right: auto}
+
+
+/* Scroll sequence. The runway uses native vertical scroll and releases the frame at the last scene. */
+.journey {--travel: clamp(930px, 148svh, 1700px); position: relative}
+.journey.tracking .frame {position: sticky; top: var(--pin, var(--mast))}
+.journey.tracking .runway {height: var(--travel); pointer-events: none}
+.journey.tracking .frame {z-index: 1}
+.stage {z-index: 2}
+.pitch {width: fit-content}
+@media (min-width:761px) and (max-width:1120px) {.lede {min-height: 4.56em}}
+@media (max-width: 760px) {
+  .visual {height: calc(var(--art) + 125px); top: auto}
+  .quick a {font-size: clamp(12px,3.2vw,15px)}
+  .quick .shell {margin-inline: 3.5vw}
+  .dropdown-list {max-height: none}
+  .visual img:first-child {object-position: 65% 32%}
+  .visual img:nth-child(2) {width: 100%; left: 0; mask-image: none}
+  .visual::after {
+    background: linear-gradient(0deg,#040d19fc 0%, #040d19b5 18%, transparent 44%,#040d1914 63%,#040d19 97%);
+  }
+  .journey {--travel: clamp(850px,148svh,1350px)}
+
+  .figure-link {max-width: none; font-size: 10px; letter-spacing: .02em; white-space: nowrap}
+  .counter {gap: 8px; margin-left: 4px}
+  .progress {width: clamp(30px,9vw,52px)}
+}
+@media (max-width: 375px) {
+  .figure-link {font-size: 9px}
+  .figure-link span {max-width: 72px; white-space: normal; text-align: right}
+  .progress {width: 26px}
+  .counter {gap: 5px; margin-left: 0}
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey .frame {position: static}
+  .journey .runway {display: none}
+}
+
